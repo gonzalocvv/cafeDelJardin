@@ -1,0 +1,32 @@
+---
+import { SITE } from '../data/site';
+import { dict, loc } from '../i18n/content';
+import LangToggle from './LangToggle.astro';
+const lang = Astro.currentLocale ?? 'es';
+const t = dict(lang);
+---
+<header class="site-head">
+  <div class="top">
+    {t.topbarBrunch}
+    <a href="#" data-wa data-wamsg={t.wa.brunch}>{t.topbarCta}</a>
+  </div>
+
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <a href={loc('/', lang)} class="brand">{SITE.nombre}<b>{SITE.tagline}</b></a>
+      <div class="nlinks">
+        {t.nav.map((n) => <a href={loc(n.href, lang)}>{n.label}</a>)}
+        <LangToggle />
+        <a href="#" class="btn btn-o dk" data-wa data-wamsg={t.wa.mesa}>{t.ui.reservar}</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <button class="x" id="mclose" aria-label="Cerrar">✕</button>
+  {t.nav.map((n) => <a href={loc(n.href, lang)}>{n.label}</a>)}
+  <a href="#" class="btn" data-wa data-wamsg={t.wa.mesa}>{t.ui.reservar}</a>
+  <LangToggle />
+</div>

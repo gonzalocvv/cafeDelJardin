@@ -1,0 +1,51 @@
+---
+import { dict, asset } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+const h = t.historia;
+---
+<section class="historia">
+  <div class="wrap grid">
+    <figure class="reveal">
+      <img src={asset('/assets/img/foto1923.webp')} alt="La casona de 1923" loading="lazy" />
+    </figure>
+    <div class="reveal">
+      <blockquote>“{h.quoteDuenos}”<cite>Florencia & Luis</cite></blockquote>
+      <h2>{h.h2}</h2>
+      <p>{h.body1}</p>
+      <p>{h.body2}</p>
+    </div>
+  </div>
+
+  <div class="wrap valores">
+    <h3 class="reveal">{h.valoresH}</h3>
+    <div class="vgrid">
+      {h.valores.map((v) => (
+        <div class="vcard reveal">
+          <h4>{v.t}</h4>
+          <p>{v.d}</p>
+        </div>
+      ))}
+    </div>
+    <p class="promesa reveal">“{h.promesa}”</p>
+  </div>
+</section>
+
+<style>
+  .historia{background:var(--cream)}
+  .historia .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
+  .historia figure{border-radius:3px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -34px rgba(20,42,30,.5)}
+  .historia figure img{width:100%;height:100%;object-fit:cover}
+  .historia blockquote{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink);border-left:2px solid var(--gold);padding-left:18px;margin-bottom:18px}
+  .historia blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-top:8px}
+  .historia h2{font-family:var(--serif);font-size:clamp(28px,4vw,44px);color:var(--green);margin-bottom:14px}
+  .historia p{color:var(--ink-2);margin-bottom:12px}
+  .valores{margin-top:72px}
+  .valores h3{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);color:var(--green);text-align:center}
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+  .vcard{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:22px 20px}
+  .vcard h4{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px}
+  .vcard p{font-size:14px;color:var(--ink-2)}
+  .promesa{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--green);max-width:30ch;margin:36px auto 0}
+  @media (max-width:920px){ .historia .grid{grid-template-columns:1fr;gap:28px} .historia figure{aspect-ratio:16/11} .vgrid{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .vgrid{grid-template-columns:1fr} }
+</style>

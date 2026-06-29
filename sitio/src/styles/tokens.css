@@ -1,0 +1,29 @@
+/* Design tokens — Café del Jardín. Identidad: verde botella + dorado + crema, casona 1923. */
+:root{
+  /* color */
+  --green:#1C3A2A;
+  --green-2:#284E38;
+  --green-d:#142A1E;
+  --gold:#C2A24E;
+  --gold-d:#A6862F;
+  --cream:#F5EFE0;
+  --cream-2:#ECE3CD;
+  --paper:#FCFAF1;
+  --ink:#23291E;
+  --ink-2:#5E5A48;
+  --line:#DAD0B6;
+
+  /* type */
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Inter', system-ui, -apple-system, sans-serif;
+
+  /* motion (Emil / design-engineering) */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --dur-press:140ms;
+  --dur-ui:220ms;
+
+  /* layout */
+  --maxw:1180px;
+  --gutter:28px;
+}

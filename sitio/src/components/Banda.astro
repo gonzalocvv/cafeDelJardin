@@ -1,0 +1,9 @@
+---
+import { dict } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+---
+<div class="band">
+  <div class="wrap">
+    <p>{t.banda.pre}<b>{t.banda.strong}</b>{t.banda.post}</p>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+---
+import PageHero from '../PageHero.astro';
+import Meriendas from '../Meriendas.astro';
+import Novedades from '../Novedades.astro';
+import Cafe from '../Cafe.astro';
+import Destacados from '../Destacados.astro';
+import { dict } from '../../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+---
+<PageHero eyebrow={t.cartaPage.eyebrow} title={t.cartaPage.h1} intro={t.cartaPage.intro} />
+<Meriendas />
+<Novedades />
+<Cafe />
+<Destacados />

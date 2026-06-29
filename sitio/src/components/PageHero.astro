@@ -1,0 +1,24 @@
+---
+import { asset } from '../i18n/content';
+interface Props { eyebrow: string; title: string; intro?: string; img?: string; }
+const { eyebrow, title, intro, img } = Astro.props;
+const bg = img ? asset(img) : '';
+---
+<header class:list={['phero', { dark: !!img }]} style={bg ? `background-image:linear-gradient(rgba(14,31,22,.6),rgba(14,31,22,.78)),url('${bg}')` : ''}>
+  <div class="wrap">
+    <span class="kick">{eyebrow}</span>
+    <h1>{title}</h1>
+    {intro && <p>{intro}</p>}
+  </div>
+</header>
+
+<style>
+  .phero{padding:148px 0 64px;background:var(--cream-2)}
+  .phero.dark{background-size:cover;background-position:center;color:var(--cream)}
+  .phero .kick{color:var(--gold-d)}
+  .phero.dark .kick{color:var(--gold)}
+  .phero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,68px);color:var(--green);margin-top:10px;max-width:18ch}
+  .phero.dark h1{color:var(--cream)}
+  .phero p{margin-top:16px;font-size:18px;color:var(--ink-2);max-width:60ch}
+  .phero.dark p{color:rgba(245,239,224,.85)}
+</style>

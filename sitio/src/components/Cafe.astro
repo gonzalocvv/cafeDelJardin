@@ -1,0 +1,23 @@
+---
+import { dict } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+const c = t.cafe;
+---
+<section class="cafe" id="cafe">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">{c.kick}</span>
+      <h2>{c.h2}</h2>
+      <p>{c.intro}</p>
+    </div>
+    <div class="grid3">
+      {c.puntos.map((p) => (
+        <div class="c reveal">
+          <div class="ic">{p.ic}</div>
+          <h3>{p.titulo}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import { SITE } from '../data/site';
+import { dict } from '../i18n/content';
+const lang = Astro.currentLocale ?? 'es';
+const t = dict(lang);
+const v = t.visitanos;
+const horarios = lang === 'en' ? SITE.horariosEn : SITE.horarios;
+const mapQ = encodeURIComponent(`${SITE.direccion} Montevideo`);
+---
+<section class="visit" id="visitanos">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kick">{v.kick}</span>
+      <h2>{v.h2}</h2>
+      <div class="vrow"><div class="k">{v.kDir}</div><div class="v">{SITE.direccion}<br />{SITE.ciudad}</div></div>
+      <div class="vrow"><div class="k">{v.kHor}</div><div class="v">{horarios}</div></div>
+      <div class="vrow"><div class="k">{v.kCont}</div><div class="v">{SITE.tel}<br />{SITE.email}</div></div>
+      <p class="note">{v.note}</p>
+      <div style="margin-top:20px">
+        <a href="#" class="btn" data-wa data-wamsg={t.wa.mesa}>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>
+          {v.cta}
+        </a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe loading="lazy" title="Mapa Café del Jardín" src={`https://www.google.com/maps?q=${mapQ}&output=embed`}></iframe>
+    </div>
+  </div>
+</section>

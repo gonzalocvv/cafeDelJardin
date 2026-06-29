@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!--
+  CAFE DEL JARDIN - rediseño (concepto, 1 archivo). Misma identidad, mejor ejecucion.
+  ADAPTAR: WA (numero) en el bloque de JavaScript / fotos: reemplazar URLs de picsum (busca FOTO) por reales.
+  Datos reales: Alejandro Chucarro 1152, Pocitos. Tel +598 91 476 004. Dom-Vie 16-22, Sab 9-22.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café del Jardín — Cafetería de especialidad en una casona de 1923 · Pocitos, Montevideo</title>
+<meta name="description" content="Café del Jardín: cafetería de especialidad y pastelería 100% casera en una casona de 1923 en Pocitos. La casa de Flor y Luis. Reservá tu mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1C3A2A; --green2:#284E38; --green-d:#142A1E; --gold:#C2A24E; --gold-d:#A6862F;
+  --cream:#F5EFE0; --cream2:#ECE3CD; --paper:#FCFAF1; --ink:#23291E; --ink2:#5E5A48; --line:#DAD0B6;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --eo:cubic-bezier(.23,1,.32,1); --eio:cubic-bezier(.77,0,.175,1); --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:.005em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.kick{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-d)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+ padding:14px 26px;border-radius:2px;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:var(--green-d);
+ transition:transform .15s var(--eo),background .2s,box-shadow .2s;box-shadow:0 10px 24px -12px rgba(166,134,47,.8)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:var(--gold-d);border-color:var(--gold-d);color:var(--cream)}}
+.btn svg{width:16px;height:16px}
+.btn-o{background:transparent;color:var(--green);border-color:var(--green);box-shadow:none}
+.btn-o.dk{color:var(--cream);border-color:rgba(245,239,224,.6);background:rgba(20,42,30,.25);backdrop-filter:blur(2px)}
+@media(hover:hover){.btn-o:hover{background:var(--green);color:var(--cream)}.btn-o.dk:hover{background:var(--cream);color:var(--green);border-color:var(--cream)}}
+
+/* TOPBAR */
+.top{background:var(--green-d);color:var(--cream);font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;text-align:center;padding:8px 16px}
+.top a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;display:flex;align-items:center;transition:background .3s var(--eo),box-shadow .3s var(--eo),top .3s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.04em;color:var(--cream);line-height:1;transition:color .3s}
+.brand b{display:block;font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.32em;color:var(--gold);margin-top:3px}
+.nlinks{display:flex;align-items:center;gap:26px}
+.nlinks a{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.04em;color:rgba(245,239,224,.9)}
+@media(hover:hover){.nlinks a:hover{color:var(--gold)}}
+.nav.solid{background:color-mix(in srgb,var(--cream) 95%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav.solid .brand{color:var(--green)}
+.nav.solid .nlinks a{color:var(--green)}
+.nav.solid .nlinks a:hover{color:var(--gold-d)}
+.nav.solid .btn-o{color:var(--green);border-color:var(--green);background:transparent}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--cream);border-radius:2px}
+.nav.solid .burger span{background:var(--green)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:var(--cream);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:#0e1f16 url('https://picsum.photos/seed/jardincasona/1900/1200?grayscale') center/cover;transform:scale(1.04);filter:sepia(.4) saturate(.85) brightness(.9)} /* FOTO: interior de la casona con la estufa a leña */
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,22,.72),rgba(14,31,22,.55) 45%,rgba(14,31,22,.9)),radial-gradient(120% 80% at 75% 25%,rgba(194,162,78,.18),transparent 55%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:760px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7.5vw,88px);line-height:1;margin:16px 0 0}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero .lede{font-size:18px;max-width:44ch;margin:20px 0 30px;color:rgba(245,239,224,.92)}
+.cta-row{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--sans);font-size:13px;color:rgba(245,239,224,.85)}
+.badges span{display:inline-flex;align-items:center;gap:7px}
+.badges b{color:var(--gold)}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,224,.6);text-align:center}
+.scrollhint i{display:block;width:1px;height:30px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drop 1.9s var(--eio) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* QUOTE BAND (jardin interior) */
+.band{background:var(--green);color:var(--cream);text-align:center;padding:54px 0}
+.band p{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3.4vw,32px);max-width:24ch;margin:0 auto;line-height:1.25}
+.band p b{color:var(--gold);font-style:normal;font-weight:600}
+
+section{padding:92px 0}
+.sec-head h2{font-family:var(--serif);font-size:clamp(32px,5.2vw,58px);color:var(--green);margin-top:8px;font-weight:500}
+.sec-head p{color:var(--ink2);margin-top:14px;font-size:17px;max-width:56ch}
+
+/* CASONA */
+.casona{background:var(--cream2)}
+.casona .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.casona figure{border-radius:3px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -34px rgba(20,42,30,.5);position:relative}
+.casona figure img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(.9)} /* FOTO: la casona / estufa a leña / Flor y Luis */
+.casona figure figcaption{position:absolute;left:0;bottom:0;right:0;padding:16px 18px;background:linear-gradient(transparent,rgba(14,31,22,.85));color:var(--cream);font-family:var(--serif);font-style:italic;font-size:16px}
+.casona h2{color:var(--green)}
+.casona blockquote{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);border-left:2px solid var(--gold);padding-left:18px;margin:18px 0}
+.casona blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-top:8px}
+.casona p{color:var(--ink2);margin-top:14px}
+
+/* MERIENDA destacada */
+.merienda .feat{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:46px;border:1.5px solid var(--green);background:var(--paper)}
+.merienda .feat .ph{overflow:hidden}
+.merienda .feat .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;filter:sepia(.25) saturate(.95)} /* FOTO: Merienda 1923 */
+.merienda .feat .bd{padding:40px 44px;align-self:center}
+.merienda .feat .tagm{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+.merienda .feat h3{font-family:var(--serif);font-size:38px;color:var(--green);margin:6px 0 4px}
+.merienda .feat .price{font-family:var(--serif);font-size:24px;color:var(--gold-d);margin-bottom:14px}
+.merienda .feat p{color:var(--ink2);font-size:15px;margin-bottom:22px}
+.merienda .feat .star{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green);background:var(--cream2);display:inline-block;padding:4px 10px;border-radius:2px;margin-bottom:14px}
+
+/* CAFE especialidad (oscuro) */
+.cafe{background:var(--green);color:var(--cream)}
+.cafe .sec-head h2{color:var(--cream)}.cafe .sec-head p{color:rgba(245,239,224,.78)}
+.cafe .kick{color:var(--gold)}
+.cafe .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.cafe .c{border:1px solid rgba(245,239,224,.2);padding:26px 22px}
+.cafe .c .ic{color:var(--gold);font-family:var(--serif);font-size:30px;line-height:1}
+.cafe .c h3{font-family:var(--serif);font-size:24px;margin:10px 0 8px}
+.cafe .c p{font-size:14.5px;color:rgba(245,239,224,.75)}
+
+/* GALERIA */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px;margin-top:44px}
+.gal-grid .g{overflow:hidden;border-radius:3px}
+.gal-grid .g.big{grid-column:span 2;grid-row:span 2}
+.gal-grid img{width:100%;height:100%;object-fit:cover;filter:sepia(.28) saturate(.92);transition:transform .6s var(--eo)} /* FOTO: galeria (platos, casona, estufa) */
+@media(hover:hover){.gal-grid .g:hover img{transform:scale(1.05)}}
+
+/* OPINIONES */
+.opi{background:var(--cream2)}
+.opi .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px}
+.opi .q{background:var(--paper);border:1px solid var(--line);padding:26px 24px}
+.opi .stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+.opi .q p{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);margin:12px 0}
+.opi .q cite{font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+
+/* VISITANOS / reservas */
+.visit{background:var(--green-d);color:var(--cream)}
+.visit .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:stretch}
+.visit .kick{color:var(--gold)}
+.visit h2{color:var(--cream);font-family:var(--serif);font-size:clamp(30px,4.6vw,50px)}
+.visit .vrow{display:flex;gap:13px;margin-top:20px}
+.visit .vrow .k{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);min-width:90px;padding-top:3px}
+.visit .vrow .v{font-size:15.5px;color:rgba(245,239,224,.92)}
+.visit .map{border-radius:3px;overflow:hidden;min-height:330px}
+.visit .map iframe{width:100%;height:100%;min-height:330px;border:0;filter:grayscale(.3)}
+.visit .note{font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(245,239,224,.8);margin-top:18px}
+
+/* FOOTER */
+footer{background:#0e1f16;color:rgba(245,239,224,.65);padding:54px 0 28px}
+footer .grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer .brand{font-family:var(--serif);font-size:24px;color:var(--cream)}
+footer a{color:rgba(245,239,224,.65)}
+@media(hover:hover){footer a:hover{color:var(--gold)}}
+footer .col h4{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+footer .col a{display:block;font-size:14px;margin-bottom:8px}
+footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid rgba(245,239,224,.15);font-size:12.5px;color:rgba(245,239,224,.4);text-align:center}
+footer .legal em{font-family:var(--serif);font-size:15px;display:block;margin-bottom:8px;color:rgba(245,239,224,.6)}
+
+.mmenu{position:fixed;inset:0;z-index:60;background:var(--green-d);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;opacity:0;visibility:hidden;transition:opacity .3s var(--eo),visibility .3s}
+.mmenu.open{opacity:1;visibility:visible}
+.mmenu a{font-family:var(--serif);font-size:30px;color:var(--cream)}
+.mmenu .x{position:absolute;top:22px;right:26px;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--eo),transform .7s var(--eo)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+ .nlinks{display:none}.burger{display:flex}
+ .casona .grid,.merienda .feat,.cafe .grid3,.opi .grid,.visit .grid{grid-template-columns:1fr;gap:28px}
+ .casona figure{aspect-ratio:16/11}.merienda .feat .bd{padding:30px}
+ .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.gal-grid .g.big{grid-column:span 2;grid-row:span 1}
+ section{padding:66px 0}
+}
+@media(max-width:560px){.cafe .grid3,.opi .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.scrollhint i{animation:none}.hero-bg{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">Brunch buffet los sábados · lugares limitados — <a href="#" data-wa data-wamsg="Hola! quiero reservar lugar para el brunch del sábado.">Reservá tu lugar</a></div>
+
+<nav class="nav" id="nav"><div class="wrap">
+  <a href="#top" class="brand">Café del Jardín<b>Montevideo · 1923</b></a>
+  <div class="nlinks">
+    <a href="#casona">La casona</a><a href="#meriendas">Meriendas</a><a href="#cafe">El café</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visitanos</a>
+    <a href="#" class="btn btn-o dk" data-wa data-wamsg="Hola! quiero reservar una mesa en Café del Jardín.">Reservar</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <span class="kick" style="color:var(--gold)">Cafetería de especialidad · Pocitos · desde 1923</span>
+    <h1>No venís a tomar café, <em>venís a volver.</em></h1>
+    <p class="lede">Un refugio en una casona de 1923. Sabores 100% caseros y la calidez de ser recibido por sus propios dueños — la casa de Flor y Luis.</p>
+    <div class="cta-row">
+      <a href="#" class="btn" data-wa data-wamsg="Hola! quiero reservar una mesa en Café del Jardín."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>Reservar mesa</a>
+      <a href="#meriendas" class="btn btn-o dk">Ver la carta</a>
+    </div>
+    <div class="badges">
+      <span><b>★</b> Destacados en Diario El País</span>
+      <span><b>★★★★★</b> Excelentes reseñas en Google</span>
+    </div>
+  </div>
+  <div class="scrollhint">Pasá<i></i></div>
+</header>
+
+<div class="band"><div class="wrap"><p>Nuestro jardín es interior: un <b>oasis de calma</b> en plena ciudad.</p></div></div>
+
+<section class="casona" id="casona"><div class="wrap grid">
+  <figure class="reveal"><img src="https://picsum.photos/seed/jardinflorluis/900/1100?grayscale" alt="La casona de 1923 de Café del Jardín"><figcaption>La casona de 1923, en el corazón de Pocitos.</figcaption></figure>
+  <div class="reveal">
+    <span class="kick">La casona · Flor y Luis</span>
+    <h2>Una casa con historia, atendida por sus dueños.</h2>
+    <blockquote>"Una casona de 1923 considerada tesoro arquitectónico en el corazón de Pocitos."<cite>Diario El País</cite></blockquote>
+    <p>Entrás y baja el ruido de la ciudad. La estufa a leña, los detalles de época, la sensación de estar en casa. Acá no sos uno más: te recibimos por nombre, como recibe Flor, como recibe Luis.</p>
+    <div style="margin-top:22px"><a href="#visitanos" class="btn btn-o">Conocé la casa</a></div>
+  </div>
+</div></section>
+
+<section class="merienda" id="meriendas"><div class="wrap">
+  <div class="sec-head reveal"><span class="kick">La carta · 100% casero</span><h2>Meriendas que se amasan acá</h2><p>Nuestra rebelión es contra la comida estandarizada: nada de premezclas ni procesos industriales. Cada scon, cada torta y cada plato se amasa y hornea en el día.</p></div>
+  <div class="feat reveal">
+    <div class="ph"><img src="https://picsum.photos/seed/jardinmerienda/900/900?grayscale" alt="Merienda 1923"></div>
+    <div class="bd">
+      <span class="star">★ La más elegida</span>
+      <div class="tagm">Colección artesanal · 1923</div>
+      <h3>Merienda 1923</h3>
+      <div class="price">Desde $1.450 · para 2 o 3</div>
+      <p>Bebidas calientes a elección, agua mineral (600 ml), triángulos de sándwich en pan de nuez casero (jamón y queso; bondiola y queso crema; lomito ahumado, rúcula y queso crema), scones de queso con mermelada, alfajores artesanales y budines del día.</p>
+      <a href="#" class="btn" data-wa data-wamsg="Hola! quiero reservar mesa para la Merienda 1923."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>Reservar la merienda</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="cafe" id="cafe"><div class="wrap">
+  <div class="sec-head reveal"><span class="kick">Café de especialidad</span><h2>El café no es solo una bebida</h2><p>Es una pausa, un ritual y una historia que empieza mucho antes de llegar a tu taza. Trabajamos solo con café de especialidad: más de 80 puntos en evaluación sensorial.</p></div>
+  <div class="grid3">
+    <div class="c reveal"><div class="ic">❖</div><h3>Las mejores regiones</h3><p>Granos de las zonas más reconocidas del mundo, por sus suelos y altitudes ideales.</p></div>
+    <div class="c reveal"><div class="ic">✦</div><h3>Calidad +80 puntos</h3><p>Sabores limpios, dulces y equilibrados, bajo los más altos estándares.</p></div>
+    <div class="c reveal"><div class="ic">◉</div><h3>Trazabilidad certificada</h3><p>Cada lote puede rastrearse hasta su finca de origen. Una historia real y transparente.</p></div>
+  </div>
+</div></section>
+
+<section id="galeria"><div class="wrap">
+  <div class="sec-head reveal"><span class="kick">El lugar</span><h2>Un rincón para quedarse</h2></div>
+  <div class="gal-grid">
+    <div class="g big reveal"><img src="https://picsum.photos/seed/jg1/800/800?grayscale" alt=""></div>
+    <div class="g reveal"><img src="https://picsum.photos/seed/jg2/500/400?grayscale" alt=""></div>
+    <div class="g reveal"><img src="https://picsum.photos/seed/jg3/500/400?grayscale" alt=""></div>
+    <div class="g reveal"><img src="https://picsum.photos/seed/jg4/500/400?grayscale" alt=""></div>
+    <div class="g reveal"><img src="https://picsum.photos/seed/jg5/500/400?grayscale" alt=""></div>
+  </div>
+</div></section>
+
+<section class="opi" id="opiniones"><div class="wrap">
+  <div class="sec-head reveal"><span class="kick">Lo que dicen</span><h2>Se nota cuando se hace con tiempo</h2></div>
+  <div class="grid">
+    <div class="q reveal"><div class="stars">★★★★★</div><p>"Se nota cuando las cosas se hacen con tiempo y amor. El mejor scon que probé."</p><cite>— Reseña de cliente · Google</cite></div>
+    <div class="q reveal"><div class="stars">★★★★★</div><p>"Un refugio en plena ciudad. Te reciben por nombre y se siente."</p><cite>— Reseña de cliente · Google</cite></div>
+    <div class="q reveal"><div class="stars">★★★★★</div><p>"Una casona de 1923 considerada tesoro arquitectónico de Pocitos."</p><cite>— Diario El País</cite></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visitanos"><div class="wrap grid">
+  <div class="info reveal">
+    <span class="kick">Visitanos</span>
+    <h2>Te esperamos en la casa</h2>
+    <div class="vrow"><div class="k">Dirección</div><div class="v">Alejandro Chucarro 1152<br>Pocitos, Montevideo</div></div>
+    <div class="vrow"><div class="k">Horario</div><div class="v">Dom a Vie · 16:00 – 22:00<br>Sábados · 9:00 – 22:00</div></div>
+    <div class="vrow"><div class="k">Contacto</div><div class="v">+598 91 476 004<br>cafedeljardin.uy@gmail.com</div></div>
+    <p class="note">Para dos, te recibimos por orden de llegada. ¿Son tres o más? Reservá tu mesa.</p>
+    <div style="margin-top:20px"><a href="#" class="btn" data-wa data-wamsg="Hola! quiero reservar una mesa en Café del Jardín."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>Reservar por WhatsApp</a></div>
+  </div>
+  <div class="map reveal"><iframe loading="lazy" src="https://www.google.com/maps?q=Alejandro+Chucarro+1152+Montevideo&output=embed" title="Mapa Café del Jardín"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div style="max-width:30ch">
+      <div class="brand">Café del Jardín</div>
+      <p style="font-size:14px;margin-top:8px">Cafetería de especialidad y pastelería 100% casera en una casona patrimonial de 1923.</p>
+      <div style="display:flex;gap:16px;margin-top:14px;font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase"><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#" data-wa data-wamsg="Hola Café del Jardín!">WhatsApp</a></div>
+    </div>
+    <div class="col"><h4>La casa</h4><a href="#casona">Nuestra historia</a><a href="#meriendas">Meriendas</a><a href="#cafe">Café de especialidad</a><a href="#visitanos">Reservar mesa</a></div>
+    <div class="col"><h4>Visitanos</h4><a href="https://www.google.com/maps?q=Alejandro+Chucarro+1152+Montevideo" target="_blank" rel="noopener">Alejandro Chucarro 1152, Pocitos</a><a href="#">Dom–Vie 16–22 · Sáb 9–22</a><a href="#" data-wa data-wamsg="Hola!">+598 91 476 004</a></div>
+  </div>
+  <div class="legal"><em>Nuestro jardín es interior: un oasis de calma en plena ciudad.</em>© <span id="yr"></span> Café del Jardín · Alejandro Chucarro 1152, Pocitos, Montevideo.</div>
+</div></footer>
+
+<div class="mmenu" id="mmenu">
+  <button class="x" id="mclose" aria-label="Cerrar">✕</button>
+  <a href="#casona">La casona</a><a href="#meriendas">Meriendas</a><a href="#cafe">El café</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visitanos</a>
+</div>
+
+<script>
+(function(){
+  /* ===== EDITA: WhatsApp de Café del Jardín (real, de su sitio) ===== */
+  var WA = "59891476004";
+  /* ================================================================= */
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var y=$('#yr'); if(y) y.textContent=new Date().getFullYear();
+  $$('[data-wa]').forEach(function(el){el.style.cursor='pointer';el.addEventListener('click',function(e){e.preventDefault();
+    var m=el.getAttribute('data-wamsg')||'Hola Café del Jardín!';window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener');});});
+  var nav=$('#nav');function onS(){if(nav)nav.classList.toggle('solid',window.scrollY>40);}onS();window.addEventListener('scroll',onS,{passive:true});
+  var mm=$('#mmenu');
+  if($('#burger'))$('#burger').addEventListener('click',function(){mm.classList.add('open')});
+  if($('#mclose'))$('#mclose').addEventListener('click',function(){mm.classList.remove('open')});
+  $$('#mmenu a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open')})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  $$('.reveal').forEach(function(el,i){el.style.transitionDelay=((i%3)*70)+'ms';io.observe(el);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+---
+import { dict, asset } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+const m = t.meriendas;
+const imgs = ['/assets/img/sconesss.webp', '/assets/img/SCONWICH.webp', '/assets/img/cafecremoso.webp'].map(asset);
+---
+<section class="merienda" id="meriendas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">{m.kick}</span>
+      <h2>{m.h2}</h2>
+      <p>{m.intro}</p>
+    </div>
+
+    <div class="feat reveal">
+      <div class="ph"><img src={asset('/assets/img/PanNuez2.webp')} alt={m.destacada.nombre} loading="lazy" /></div>
+      <div class="bd">
+        <span class="star">{m.destacada.badge}</span>
+        <div class="tagm">{m.destacada.eyebrow}</div>
+        <h3>{m.destacada.nombre}</h3>
+        <div class="price">{m.destacada.precio}</div>
+        <p>{m.destacada.desc}</p>
+        <a href="#" class="btn" data-wa data-wamsg={t.wa.merienda}>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>
+          {t.ui.reservarMerienda}
+        </a>
+      </div>
+    </div>
+
+    <div class="otras">
+      {m.otras.map((o, i) => (
+        <article class="card reveal">
+          <img src={imgs[i]} alt={o.nombre} loading="lazy" />
+          <div class="cb">
+            <div class="para">{o.para}</div>
+            <h4>{o.nombre}</h4>
+            <p>{o.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogBody from '../../components/pages/BlogBody.astro';
+import { dict } from '../../i18n/content';
+const t = dict(Astro.currentLocale ?? 'en');
+---
+<Base title={t.meta.blog.title} description={t.meta.blog.desc}>
+  <BlogBody />
+</Base>

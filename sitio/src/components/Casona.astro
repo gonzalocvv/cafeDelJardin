@@ -1,0 +1,22 @@
+---
+import { dict, loc, asset } from '../i18n/content';
+const lang = Astro.currentLocale ?? 'es';
+const t = dict(lang);
+const c = t.casona;
+---
+<section class="casona" id="casona">
+  <div class="wrap grid">
+    <figure class="reveal">
+      <img src={asset('/assets/img/foto1923.webp')} alt="La casona de 1923 de Café del Jardín, en Pocitos" loading="lazy" />
+      <figcaption>1923 · Pocitos</figcaption>
+    </figure>
+    <div class="reveal">
+      <span class="kick">{c.kick}</span>
+      <h2>{c.h2}</h2>
+      <blockquote>“{c.citaElPais}”<cite>Diario El País</cite></blockquote>
+      <p class="cuerpo">{c.cuerpo}</p>
+      <p class="cuerpo" style="font-style:italic;color:var(--ink)">“{c.citaDuenos}”</p>
+      <div style="margin-top:22px"><a href={loc('/la-casa', lang)} class="btn btn-o">{c.cta}</a></div>
+    </div>
+  </div>
+</section>

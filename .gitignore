@@ -1,0 +1,13 @@
+# dependencias / build
+node_modules/
+dist/
+.astro/
+.vite/
+
+# os / editor
+.DS_Store
+*.log
+
+# entorno
+.env
+.env.*

@@ -1,0 +1,21 @@
+---
+import { dict } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+---
+<section class="opi" id="opiniones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">{t.opiniones.kick}</span>
+      <h2>{t.opiniones.h2}</h2>
+    </div>
+    <div class="grid">
+      {t.opiniones.items.map((o) => (
+        <div class="q reveal">
+          <div class="stars">{'★'.repeat(o.stars)}</div>
+          <p>“{o.texto}”</p>
+          <cite>— {o.autor}</cite>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

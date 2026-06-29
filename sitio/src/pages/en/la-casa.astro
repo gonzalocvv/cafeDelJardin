@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import LaCasaBody from '../../components/pages/LaCasaBody.astro';
+import { dict } from '../../i18n/content';
+const t = dict(Astro.currentLocale ?? 'en');
+---
+<Base title={t.meta.laCasa.title} description={t.meta.laCasa.desc}>
+  <LaCasaBody />
+</Base>

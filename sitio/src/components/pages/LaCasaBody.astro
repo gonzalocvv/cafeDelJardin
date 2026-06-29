@@ -1,0 +1,10 @@
+---
+import PageHero from '../PageHero.astro';
+import Historia from '../Historia.astro';
+import Eventos from '../Eventos.astro';
+import { dict } from '../../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+---
+<PageHero eyebrow={t.historia.eyebrow} title={t.historia.h1} img="/assets/img/hero-background.webp" />
+<Historia />
+<Eventos />

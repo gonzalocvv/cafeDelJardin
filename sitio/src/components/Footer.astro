@@ -1,0 +1,40 @@
+---
+import { SITE } from '../data/site';
+import { dict, loc } from '../i18n/content';
+const lang = Astro.currentLocale ?? 'es';
+const t = dict(lang);
+const horarios = lang === 'en' ? SITE.horariosEn : SITE.horarios;
+const mapHref = `https://www.google.com/maps?q=${encodeURIComponent(SITE.direccion + ' Montevideo')}`;
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div style="max-width:30ch">
+        <div class="brand">{SITE.nombre}</div>
+        <p style="font-size:14px;margin-top:8px">{t.footer.desc}</p>
+        <div style="display:flex;gap:16px;margin-top:14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase">
+          <a href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noopener">Instagram</a>
+          <a href="#" data-wa data-wamsg={t.wa.generico}>WhatsApp</a>
+        </div>
+      </div>
+      <div class="col">
+        <h4>{t.footer.colCasa}</h4>
+        <a href={loc('/la-casa', lang)}>{t.nav[0].label}</a>
+        <a href={loc('/carta', lang)}>{t.nav[1].label}</a>
+        <a href={loc('/la-casa#eventos', lang)}>{t.nav[2].label}</a>
+        <a href={loc('/blog', lang)}>{t.nav[3].label}</a>
+      </div>
+      <div class="col">
+        <h4>{t.footer.colVisita}</h4>
+        <a href={mapHref} target="_blank" rel="noopener">{SITE.direccion}, Pocitos</a>
+        <a href={loc('/#visitanos', lang)}>{horarios}</a>
+        <a href="#" data-wa data-wamsg={t.wa.generico}>{SITE.tel}</a>
+      </div>
+    </div>
+    <div class="legal">
+      <em>“{t.banda.pre}{t.banda.strong}{t.banda.post}”</em>
+      © {year} {SITE.nombre} {t.footer.legalSuffix}
+    </div>
+  </div>
+</footer>

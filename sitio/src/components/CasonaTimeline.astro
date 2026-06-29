@@ -1,0 +1,120 @@
+---
+// "La casona a través del tiempo" — ENFOQUE B: secuencia estilo Apple.
+// Sección pineada + <canvas> + scroll-scrub. Hoy pinta un frame procedural (placeholder).
+// PRODUCCIÓN: clip cinematográfico (Dreamina/Seedance) → frames (ffmpeg) → drawImage(frames[idx]).
+// Ver: ../../contenido/animacion-secuencia-NOTAS.md
+import { TIMELINE } from '../data/site';
+---
+<section class="tl tl-seq" id="historia">
+  <div class="note">La casona a través del tiempo · scrolleá</div>
+  <canvas id="tlCanvas"></canvas>
+  <div class="tl-hud">
+    <div class="year" id="tlYear">{TIMELINE[0].anio}</div>
+    <p class="cap" id="tlCap">{TIMELINE[0].texto}</p>
+  </div>
+  <div class="tl-bar"><i id="tlBar"></i></div>
+</section>
+
+<style>
+  .tl-seq{position:relative;height:100vh;overflow:hidden;padding:0;background:#0e1f16}
+  .tl-seq canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .tl-hud{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:5;pointer-events:none}
+  .tl-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;width:min(420px,72vw);height:3px;background:rgba(245,239,224,.3);border-radius:3px;z-index:5}
+  .tl-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
+  import { TIMELINE } from '../data/site';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const cv = document.getElementById('tlCanvas') as HTMLCanvasElement | null;
+  const yEl = document.getElementById('tlYear');
+  const cEl = document.getElementById('tlCap');
+  const bEl = document.getElementById('tlBar') as HTMLElement | null;
+  if (cv && yEl && cEl && bEl) {
+    const ctx = cv.getContext('2d')!;
+    const W = 1200, H = 700;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const mix = (c1: number[], c2: number[], t: number) =>
+      `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv!.width = cv!.clientWidth * dpr;
+      cv!.height = cv!.clientHeight * dpr;
+    }
+
+    // ===== Frame procedural (placeholder). En producción: ctx.drawImage(frames[idx], ...) =====
+    function drawFrame(t: number) {
+      t = clamp(t);
+      const cw = cv!.width, ch = cv!.height;
+      const s = Math.max(cw / W, ch / H), ox = (cw - W * s) / 2, oy = (ch - H * s) / 2;
+      ctx.setTransform(s, 0, 0, s, ox, oy);
+      ctx.clearRect(-ox / s, -oy / s, cw / s, ch / s);
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, mix([46, 72, 86], [34, 42, 72], ease(t)));
+      sky.addColorStop(1, mix([223, 233, 230], [214, 150, 86], ease(t)));
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      const sx = lerp(180, 1020, t), sy = lerp(180, 150, Math.sin(t * Math.PI));
+      ctx.fillStyle = mix([245, 238, 210], [244, 196, 110], ease(t));
+      ctx.beginPath(); ctx.arc(sx, sy, 34, 0, 7); ctx.fill();
+      ctx.fillStyle = mix([201, 181, 132], [125, 138, 128], ease(t)); ctx.fillRect(0, 560, W, 140);
+      const nb = ease(clamp((t - 0.35) / 0.5));
+      ctx.fillStyle = `rgba(150,150,130,${0.6 * nb})`;
+      ctx.fillRect(40, 560 - 220 * nb, 170, 220 * nb); ctx.fillRect(990, 560 - 240 * nb, 180, 240 * nb);
+      const rise = ease(clamp((t - 0.08) / 0.42)), wallH = 220 * rise;
+      ctx.fillStyle = mix([237, 227, 204], [241, 231, 205], ease(t)); ctx.fillRect(380, 470 - wallH, 440, wallH);
+      const roof = ease(clamp((rise - 0.7) / 0.3));
+      if (roof > 0) { ctx.fillStyle = mix([156, 90, 56], [124, 65, 39], ease(t)); ctx.globalAlpha = roof; ctx.beginPath(); ctx.moveTo(360, 252); ctx.lineTo(600, lerp(252, 150, roof)); ctx.lineTo(840, 252); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+      if (rise > 0.8) {
+        ctx.fillStyle = '#5A3A24'; ctx.fillRect(560, 350, 80, 120);
+        const glow = ease(clamp((t - 0.62) / 0.38));
+        ctx.fillStyle = mix([160, 190, 175], [244, 210, 120], glow);
+        ctx.fillRect(430, 300, 60, 80 + 10 * glow); ctx.fillRect(710, 300, 60, 80 + 10 * glow);
+      }
+      const sign = ease(clamp((t - 0.78) / 0.22));
+      if (sign > 0) { ctx.globalAlpha = sign; ctx.fillStyle = '#1C3A2A'; ctx.fillRect(395, 430, 410, 40); ctx.fillStyle = '#C2A24E'; ctx.font = '34px "Cormorant Garamond", serif'; ctx.textAlign = 'center'; ctx.fillText('Café del Jardín', 600, 412); ctx.globalAlpha = 1; }
+      const gr = ease(t);
+      ctx.fillStyle = mix([110, 139, 94], [79, 112, 68], gr);
+      ctx.beginPath(); ctx.arc(250, 440 - 30 * gr, 26 + 30 * gr, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(960, 445 - 26 * gr, 22 + 28 * gr, 0, 7); ctx.fill();
+      ctx.fillStyle = '#3a2417'; ctx.fillRect(245, 440, 10, 40 + 30 * gr); ctx.fillRect(956, 445, 9, 36 + 26 * gr);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+
+    let lastIdx = -1;
+    function setHUD(p: number) {
+      const idx = Math.min(TIMELINE.length - 1, Math.floor(p * TIMELINE.length));
+      if (idx !== lastIdx) { lastIdx = idx; yEl!.textContent = TIMELINE[idx].anio; cEl!.textContent = TIMELINE[idx].texto; }
+      bEl!.style.width = (p * 100).toFixed(1) + '%';
+    }
+
+    let prog = 0;
+    resize(); drawFrame(0);
+    window.addEventListener('resize', () => { resize(); drawFrame(prog); });
+
+    if (reduce) {
+      drawFrame(1); setHUD(1);
+    } else {
+      const lenis = new Lenis({ lerp: 0.09 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      const proxy = { f: 0 };
+      gsap.to(proxy, {
+        f: 1, ease: 'none',
+        scrollTrigger: {
+          trigger: '#historia', start: 'top top', end: '+=300%', scrub: 0.5, pin: true,
+          onUpdate: (self) => { prog = self.progress; drawFrame(prog); setHUD(prog); },
+        },
+      });
+    }
+  }
+</script>

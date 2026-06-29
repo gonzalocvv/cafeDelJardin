@@ -1,0 +1,27 @@
+---
+import PageHero from '../PageHero.astro';
+import { dict } from '../../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+const b = t.blogPage;
+---
+<PageHero eyebrow={b.eyebrow} title={b.h1} intro={b.intro} />
+<section>
+  <div class="wrap">
+    <div class="blog-grid">
+      {b.posts.map((p) => (
+        <article class="bpost reveal">
+          <h3>{p.titulo}</h3>
+          <p>{p.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .bpost{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:28px 26px}
+  .bpost h3{font-family:var(--serif);font-size:26px;color:var(--green);margin-bottom:10px}
+  .bpost p{font-size:15px;color:var(--ink-2)}
+  @media (max-width:860px){ .blog-grid{grid-template-columns:1fr} }
+</style>

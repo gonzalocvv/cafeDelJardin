@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+  PROTOTIPO A — "La casona a través del tiempo" / parallax por épocas.
+  Mecánica: sección pineada + scroll-scrub (GSAP ScrollTrigger) + scroll suave (Lenis).
+  Las escenas SVG son PLACEHOLDER estilizado (color de marca). En produccion: ilustraciones IA coherentes por época.
+  Se puede abrir directo en el navegador.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo A · Parallax por épocas — Café del Jardín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1C3A2A;--green-d:#142A1E;--gold:#C2A24E;--cream:#F5EFE0;--ink:#23291E;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02}
+.intro,.outro{max-width:760px;margin:0 auto;padding:18vh 28px;text-align:center}
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font-size:clamp(38px,6vw,72px);color:var(--green);margin:14px 0}
+.intro p,.outro p{color:#5E5A48;font-size:18px;max-width:52ch;margin:0 auto}
+.outro{background:var(--green-d);color:var(--cream)}.outro h2{font-size:clamp(30px,5vw,52px);color:var(--cream)}.outro p{color:rgba(245,239,224,.8)}
+.hint{margin-top:24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+/* STAGE pineable */
+.stage{position:relative;height:100vh;overflow:hidden;background:#cfe0d8}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#dfe9e6,#f0e9d6)}
+.layer{position:absolute;left:0;right:0;bottom:0;will-change:transform,opacity}
+.scene{position:absolute;inset:0;opacity:0;will-change:opacity}
+.scene svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(1200px,118vw);height:auto}
+.fg{position:absolute;bottom:-20px;left:0;right:0;height:230px;will-change:transform}
+.fg svg{width:100%;height:100%}
+/* HUD: año + caption */
+.hud{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:5;pointer-events:none;mix-blend-mode:normal}
+.year{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(60px,13vw,170px);color:var(--cream);line-height:.9;text-shadow:0 6px 30px rgba(20,42,30,.55)}
+.cap{display:inline-block;margin-top:6px;font-size:clamp(14px,2.2vw,18px);font-weight:500;letter-spacing:.04em;color:var(--cream);background:rgba(20,42,30,.42);backdrop-filter:blur(3px);padding:8px 16px;border-radius:3px}
+.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;width:min(420px,72vw);height:3px;background:rgba(245,239,224,.3);border-radius:3px;z-index:5}
+.bar i{display:block;height:100%;width:0%;background:var(--gold);border-radius:3px}
+.static-note{position:fixed;top:10px;left:10px;font-size:11px;background:var(--green);color:var(--cream);padding:6px 10px;border-radius:3px;z-index:30;opacity:.85}
+@media (prefers-reduced-motion:reduce){.static-note::after{content:" · modo sin movimiento"}}
+</style>
+</head>
+<body>
+<div class="static-note">Prototipo A · parallax</div>
+
+<section class="intro">
+  <span class="kick">La casona · desde 1923</span>
+  <h1>Una casa que vio crecer el barrio</h1>
+  <p>Bajá despacio. La casona de Bello y Reborati, con sus pisos sevillanos, cruzó un siglo de Pocitos — y sigue de pie.</p>
+  <div class="hint">↓ scrolleá ↓</div>
+</section>
+
+<div class="stage" id="stage">
+  <div class="sky" id="sky"></div>
+
+  <!-- ESCENAS por época (crossfade). Placeholder estilizado. -->
+  <div class="layer" id="scenes" style="height:100%">
+    <div class="scene" data-scene="0">
+      <!-- 1923 -->
+      <svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" aria-label="La casona en 1923">
+        <rect x="0" y="470" width="1200" height="90" fill="#C9B584"/>
+        <path d="M380 470 V250 h440 V470Z" fill="#EDE3CC"/>
+        <path d="M360 252 L600 150 L840 252Z" fill="#9C5A38"/>
+        <rect x="560" y="350" width="80" height="120" fill="#5A3A24"/>
+        <rect x="430" y="300" width="60" height="80" fill="#A9C4B8"/><rect x="710" y="300" width="60" height="80" fill="#A9C4B8"/>
+        <circle cx="210" cy="430" r="26" fill="#6E8B5E"/><rect x="206" y="430" width="8" height="40" fill="#5A3A24"/>
+        <circle cx="1000" cy="430" r="22" fill="#6E8B5E"/><rect x="996" y="430" width="7" height="36" fill="#5A3A24"/>
+        <ellipse cx="600" cy="520" rx="240" ry="16" fill="#bda771"/>
+      </svg>
+    </div>
+    <div class="scene" data-scene="1">
+      <!-- ~1962 -->
+      <svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" aria-label="La casona hacia 1962">
+        <rect x="0" y="470" width="1200" height="90" fill="#9aa39a"/>
+        <rect x="60" y="300" width="150" height="170" fill="#cdbf9c"/><rect x="990" y="280" width="160" height="190" fill="#c2b48f"/>
+        <path d="M380 470 V250 h440 V470Z" fill="#E7DBBF"/>
+        <path d="M360 252 L600 150 L840 252Z" fill="#8E5234"/>
+        <rect x="560" y="350" width="80" height="120" fill="#5A3A24"/>
+        <rect x="430" y="300" width="60" height="80" fill="#9DBBAE"/><rect x="710" y="300" width="60" height="80" fill="#9DBBAE"/>
+        <circle cx="230" cy="410" r="42" fill="#5E7E50"/><rect x="225" y="410" width="10" height="60" fill="#4d3520"/>
+        <circle cx="970" cy="415" r="38" fill="#5E7E50"/><rect x="965" y="415" width="9" height="55" fill="#4d3520"/>
+        <g fill="#7c3f3f"><rect x="430" y="430" width="120" height="36" rx="10"/><rect x="455" y="412" width="70" height="26" rx="8"/></g>
+        <circle cx="455" cy="468" r="11" fill="#23291E"/><circle cx="535" cy="468" r="11" fill="#23291E"/>
+      </svg>
+    </div>
+    <div class="scene" data-scene="2">
+      <!-- Hoy -->
+      <svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" aria-label="Café del Jardín hoy">
+        <rect x="0" y="470" width="1200" height="90" fill="#7d8a80"/>
+        <rect x="40" y="250" width="180" height="220" fill="#b9ac88"/><rect x="980" y="230" width="180" height="240" fill="#ad9f7d"/>
+        <path d="M380 470 V250 h440 V470Z" fill="#F1E7CD"/>
+        <path d="M360 252 L600 150 L840 252Z" fill="#7c4127"/>
+        <rect x="395" y="430" width="410" height="40" fill="#1C3A2A"/>
+        <rect x="560" y="350" width="80" height="120" fill="#3a2417"/>
+        <rect x="430" y="300" width="60" height="90" fill="#F4D27A"/><rect x="710" y="300" width="60" height="90" fill="#F4D27A"/>
+        <text x="600" y="412" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" fill="#C2A24E">Café del Jardín</text>
+        <circle cx="250" cy="395" r="56" fill="#4F7044"/><rect x="244" y="395" width="12" height="76" fill="#3a2417"/>
+        <circle cx="950" cy="400" r="50" fill="#4F7044"/><rect x="945" y="400" width="11" height="70" fill="#3a2417"/>
+        <circle cx="320" cy="430" r="30" fill="#5E8350"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Foreground (parallax cercano) -->
+  <div class="fg" id="fg">
+    <svg viewBox="0 0 1200 230" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 230 V120 q120 -50 240 -10 q120 40 240 0 q140 -50 280 -5 q120 40 240 0 V230Z" fill="#142A1E"/>
+      <g fill="#1f4530"><circle cx="120" cy="120" r="60"/><circle cx="540" cy="130" r="70"/><circle cx="1020" cy="120" r="64"/></g>
+    </svg>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud"><div class="year" id="year">1923</div><div class="cap" id="cap">Se levanta la casona</div></div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<section class="outro">
+  <span class="kick" style="color:var(--gold)">Un siglo después</span>
+  <h2>Hoy, sigue siendo casa</h2>
+  <p>La misma fachada, las mismas paredes de 1923. Lo que cambió es quién te recibe: Flor y Luis, por tu nombre.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var ERAS=[{y:"1923",c:"Se levanta la casona · Bello y Reborati"},{y:"2022",c:"Florencia vuelve al origen"},{y:"2026",c:"Café del Jardín · la casa de Flor y Luis"}];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var yearEl=document.getElementById('year'),capEl=document.getElementById('cap'),barEl=document.getElementById('bar');
+
+  if(!window.gsap||!window.ScrollTrigger){ // libs no cargaron: mostrar escena final estatica
+    scenes.forEach(function(s,i){s.style.opacity=i===scenes.length-1?1:0;});
+    yearEl.textContent="2026";capEl.textContent="Café del Jardín";barEl.style.width="100%";return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Lenis (scroll suave) sincronizado con ScrollTrigger
+  if(window.Lenis && !reduce){
+    var lenis=new Lenis({lerp:.09,wheelMultiplier:1});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000);});
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  if(reduce){ // sin movimiento: ultima escena + fechas, sin scrub
+    gsap.set(scenes[2],{opacity:1});yearEl.textContent="2026";capEl.textContent="Café del Jardín";barEl.style.width="100%";return;
+  }
+
+  gsap.set(scenes[0],{opacity:1});
+
+  var tl=gsap.timeline({
+    scrollTrigger:{
+      trigger:"#stage",start:"top top",end:"+=260%",scrub:.6,pin:true,
+      onUpdate:function(self){
+        var p=self.progress, idx=Math.min(ERAS.length-1,Math.floor(p*ERAS.length));
+        if(yearEl.textContent!==ERAS[idx].y){yearEl.textContent=ERAS[idx].y;capEl.textContent=ERAS[idx].c;}
+        barEl.style.width=(p*100).toFixed(1)+"%";
+      }
+    }
+  });
+  // sky: amanece -> dia calido
+  tl.fromTo("#sky",{filter:"brightness(.94) hue-rotate(0deg)"},{filter:"brightness(1.06) hue-rotate(-8deg)",ease:"none"},0);
+  // parallax: escenas suben leve, foreground sube mas (cercano)
+  tl.fromTo("#scenes",{yPercent:6},{yPercent:-4,ease:"none"},0);
+  tl.fromTo("#fg",{yPercent:18},{yPercent:-14,ease:"none"},0);
+  // crossfade 1923 -> 1962 -> hoy
+  tl.to(scenes[0],{opacity:0,duration:1,ease:"none"},.9)
+    .to(scenes[1],{opacity:1,duration:1,ease:"none"},.9)
+    .to(scenes[1],{opacity:0,duration:1,ease:"none"},2.0)
+    .to(scenes[2],{opacity:1,duration:1,ease:"none"},2.0);
+})();
+</script>
+</body>
+</html>

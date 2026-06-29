@@ -1,0 +1,20 @@
+---
+import { dict, asset } from '../i18n/content';
+import { GALERIA } from '../data/site';
+const t = dict(Astro.currentLocale ?? 'es');
+---
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">{t.galeria.kick}</span>
+      <h2>{t.galeria.h2}</h2>
+    </div>
+    <div class="gal-grid">
+      {GALERIA.map((g, i) => (
+        <div class={`g reveal${i === 0 ? ' big' : ''}`}>
+          <img src={asset(g.src)} alt={g.alt} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

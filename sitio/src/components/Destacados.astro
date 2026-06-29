@@ -1,0 +1,44 @@
+---
+import { dict, asset } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+const d = t.destacados;
+---
+<section class="destac" id="destacados">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">{d.kick}</span>
+      <h2>{d.h2}</h2>
+    </div>
+    <div class="dgrid">
+      <article class="dcard ruleta reveal">
+        <div class="dtag">{d.ruleta.tag}</div>
+        <h3>{d.ruleta.nombre}</h3>
+        <p>{d.ruleta.desc}</p>
+      </article>
+      <article class="dcard brunch reveal" style={`background-image:url('${asset('/assets/img/brunch.webp')}')`}>
+        <div class="dover">
+          <div class="dtag gold">{d.brunch.tag}</div>
+          <h3>{d.brunch.nombre}</h3>
+          <p>{d.brunch.desc}</p>
+          <a href="#" class="btn" data-wa data-wamsg={t.wa.brunch}>{d.brunch.cta}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .destac{background:var(--paper)}
+  .dgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin-top:44px}
+  .dcard{border-radius:3px;overflow:hidden;min-height:340px;display:flex}
+  .ruleta{flex-direction:column;justify-content:center;padding:40px;background:radial-gradient(120% 120% at 0% 0%, var(--green-2), var(--green-d));color:var(--cream);position:relative}
+  .ruleta::after{content:"✺";position:absolute;right:24px;top:18px;font-size:120px;color:rgba(194,162,78,.18);line-height:1}
+  .ruleta h3{font-family:var(--serif);font-size:38px;margin:8px 0 12px}
+  .ruleta p{color:rgba(245,239,224,.85);font-size:15.5px;max-width:42ch}
+  .brunch{background-size:cover;background-position:center;align-items:flex-end;color:var(--cream)}
+  .dover{width:100%;padding:34px;background:linear-gradient(transparent, rgba(14,31,22,.55) 30%, rgba(14,31,22,.92))}
+  .dover h3{font-family:var(--serif);font-size:34px;margin:8px 0 10px}
+  .dover p{font-size:15px;color:rgba(245,239,224,.9);max-width:48ch;margin-bottom:18px}
+  .dtag{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  @media (max-width:920px){ .dgrid{grid-template-columns:1fr} .dcard{min-height:280px} }
+</style>

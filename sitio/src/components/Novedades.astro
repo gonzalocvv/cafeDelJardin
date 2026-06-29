@@ -1,0 +1,35 @@
+---
+import { dict, asset } from '../i18n/content';
+const t = dict(Astro.currentLocale ?? 'es');
+const n = t.novedades;
+const imgs = ['/assets/img/homebebidas.webp', '/assets/img/novedad-chocolate.webp', '/assets/img/Churros.webp'].map(asset);
+---
+<section class="novedades" id="novedades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">{n.kick}</span>
+      <h2>{n.h2}</h2>
+    </div>
+    <div class="ngrid">
+      {n.items.map((it, i) => (
+        <article class="ncard reveal">
+          <img src={imgs[i]} alt={it.nombre} loading="lazy" />
+          <div class="ncb">
+            <h3>{it.nombre}</h3>
+            <p>{it.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .ncard{background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .ncard img{width:100%;height:180px;object-fit:cover}
+  .ncb{padding:20px 22px}
+  .ncard h3{font-family:var(--serif);font-size:24px;color:var(--green);margin-bottom:6px}
+  .ncard p{font-size:14px;color:var(--ink-2)}
+  @media (max-width:760px){ .ngrid{grid-template-columns:1fr} }
+</style>

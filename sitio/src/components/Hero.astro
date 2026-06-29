@@ -1,0 +1,24 @@
+---
+import { dict, loc, asset } from '../i18n/content';
+const lang = Astro.currentLocale ?? 'es';
+const t = dict(lang);
+const h = t.hero;
+---
+<header class="hero" id="top">
+  <div class="hero-bg" style={`background-image:url('${asset('/assets/img/hero-background.webp')}')`}></div>
+  <div class="wrap hero-in">
+    <span class="kick" style="color:var(--gold)">{h.eyebrow}</span>
+    <h1>{h.titulo} <em>{h.tituloEm}</em></h1>
+    <p class="lede">{h.lede}</p>
+    <div class="cta-row">
+      <a href="#" class="btn" data-wa data-wamsg={t.wa.mesa}>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2z"/></svg>
+        {t.ui.reservarMesa}
+      </a>
+      <a href={loc('/carta', lang)} class="btn btn-o dk">{t.ui.verCarta}</a>
+    </div>
+    <div class="badges">
+      {h.badges.map((b) => <span><b>{b.fuerte}</b> {b.texto}</span>)}
+    </div>
+  </div>
+</header>

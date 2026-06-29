@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  PROTOTIPO B — "La casona a través del tiempo" / secuencia estilo Apple (AirPods).
+  Mecánica REAL: seccion pineada + <canvas> + scroll-scrub que pinta el frame segun el progreso.
+  Acá el frame se DIBUJA proceduralmente (placeholder) para mostrar el feel sin tener los assets.
+  En produccion: se precargan ~40-60 PNG/webp ilustrados y se pinta drawImage(frames[idx]).
+  Ver el bloque "=== MODO PRODUCCION ===" abajo. Se puede abrir directo en el navegador.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo B · Secuencia estilo Apple — Café del Jardín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1C3A2A;--green-d:#142A1E;--gold:#C2A24E;--cream:#F5EFE0;--ink:#23291E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02}
+.intro,.outro{max-width:760px;margin:0 auto;padding:18vh 28px;text-align:center}
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font-size:clamp(38px,6vw,72px);color:var(--green);margin:14px 0}
+.intro p,.outro p{color:#5E5A48;font-size:18px;max-width:52ch;margin:0 auto}
+.outro{background:var(--green-d);color:var(--cream)}.outro h2{font-size:clamp(30px,5vw,52px);color:var(--cream)}.outro p{color:rgba(245,239,224,.8)}
+.hint{margin-top:24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.stage{position:relative;height:100vh;overflow:hidden;background:#0e1f16}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:5;pointer-events:none}
+.year{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(60px,13vw,170px);color:var(--cream);line-height:.9;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.cap{display:inline-block;margin-top:6px;font-size:clamp(14px,2.2vw,18px);font-weight:500;color:var(--cream);background:rgba(20,42,30,.45);backdrop-filter:blur(3px);padding:8px 16px;border-radius:3px}
+.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;width:min(420px,72vw);height:3px;background:rgba(245,239,224,.3);border-radius:3px;z-index:5}
+.bar i{display:block;height:100%;width:0%;background:var(--gold);border-radius:3px}
+.static-note{position:fixed;top:10px;left:10px;font-size:11px;background:var(--green);color:var(--cream);padding:6px 10px;border-radius:3px;z-index:30;opacity:.85}
+</style>
+</head>
+<body>
+<div class="static-note">Prototipo B · secuencia (canvas)</div>
+
+<section class="intro">
+  <span class="kick">La casona · desde 1923</span>
+  <h1>Un siglo en un scroll</h1>
+  <p>Cada vuelta de rueda avanza un cuadro. La casona se levanta, el barrio crece, y se enciende el café.</p>
+  <div class="hint">↓ scrolleá ↓</div>
+</section>
+
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="hud"><div class="year" id="year">1923</div><div class="cap" id="cap">Se levanta la casona</div></div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<section class="outro">
+  <span class="kick" style="color:var(--gold)">Un siglo después</span>
+  <h2>La misma casa, la misma calidez</h2>
+  <p>Cambió el barrio, no la esencia. En Alejandro Chucarro 1152 te seguimos recibiendo por tu nombre.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  var yearEl=document.getElementById('year'),capEl=document.getElementById('cap'),barEl=document.getElementById('bar');
+  var W=1200,H=700,dpr=1; // espacio de diseño virtual
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function clamp(x){return x<0?0:x>1?1:x;}
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;} // easeInOutCubic
+  function mix(c1,c2,t){return 'rgb('+Math.round(lerp(c1[0],c2[0],t))+','+Math.round(lerp(c1[1],c2[1],t))+','+Math.round(lerp(c1[2],c2[2],t))+')';}
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
+  }
+
+  // ====== DIBUJO DE UN CUADRO (placeholder procedural) ======
+  // En produccion esto se reemplaza por: ctx.drawImage(frames[idx],...)  (ver MODO PRODUCCION)
+  function drawFrame(t){
+    t=clamp(t);
+    var cw=cv.width,ch=cv.height;
+    // escalar el espacio 1200x700 para "cubrir" el canvas
+    var s=Math.max(cw/W,ch/H), ox=(cw-W*s)/2, oy=(ch-H*s)/2;
+    ctx.setTransform(s,0,0,s,ox,oy);
+    ctx.clearRect(-ox/s,-oy/s,cw/s,ch/s);
+
+    // cielo: amanece (frio) -> atardecer calido
+    var sky=ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,mix([46,72,86],[34,42,72],ease(t)));
+    sky.addColorStop(1,mix([223,233,230],[214,150,86],ease(t)));
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    // sol/luna recorre un arco
+    var sx=lerp(180,1020,t), sy=lerp(180,150,Math.sin(t*Math.PI));
+    ctx.fillStyle=mix([245,238,210],[244,196,110],ease(t));
+    ctx.beginPath();ctx.arc(sx,sy,34,0,7);ctx.fill();
+
+    // suelo
+    ctx.fillStyle=mix([201,181,132],[125,138,128],ease(t));ctx.fillRect(0,560,W,140);
+
+    // edificios vecinos aparecen (mid-late)
+    var nb=ease(clamp((t-.35)/.5));
+    ctx.fillStyle='rgba(150,150,130,'+(.6*nb)+')';
+    ctx.fillRect(40,560-220*nb,170,220*nb);ctx.fillRect(990,560-240*nb,180,240*nb);
+
+    // casona: las paredes suben temprano
+    var rise=ease(clamp((t-.08)/.42));
+    var wallH=220*rise, wallTop=470-wallH;
+    ctx.fillStyle=mix([237,227,204],[241,231,205],ease(t));
+    ctx.fillRect(380,wallTop,440,wallH);
+    // techo aparece cuando la pared esta casi entera
+    var roof=ease(clamp((rise-.7)/.3));
+    if(roof>0){ctx.fillStyle=mix([156,90,56],[124,65,39],ease(t));ctx.globalAlpha=roof;
+      ctx.beginPath();ctx.moveTo(360,252);ctx.lineTo(600,lerp(252,150,roof));ctx.lineTo(840,252);ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+    // puerta + ventanas (cuando hay pared)
+    if(rise>.8){ctx.fillStyle='#5A3A24';ctx.fillRect(560,350,80,120);
+      var glow=ease(clamp((t-.62)/.38));
+      ctx.fillStyle=mix([160,190,175],[244,210,120],glow);
+      ctx.fillRect(430,300,60,80+10*glow);ctx.fillRect(710,300,60,80+10*glow);
+      if(glow>.05){ctx.shadowColor='rgba(244,210,120,'+(.5*glow)+')';ctx.shadowBlur=40*glow;
+        ctx.fillRect(430,300,60,90);ctx.fillRect(710,300,60,90);ctx.shadowBlur=0;}
+    }
+    // marquesina + cartel (final)
+    var sign=ease(clamp((t-.78)/.22));
+    if(sign>0){ctx.globalAlpha=sign;ctx.fillStyle='#1C3A2A';ctx.fillRect(395,430,410,40);
+      ctx.fillStyle='#C2A24E';ctx.font='34px "Cormorant Garamond", serif';ctx.textAlign='center';
+      ctx.fillText('Café del Jardín',600,412);ctx.globalAlpha=1;}
+
+    // arboles crecen
+    var gr=ease(t);
+    ctx.fillStyle=mix([110,139,94],[79,112,68],gr);
+    ctx.beginPath();ctx.arc(250,440-30*gr,26+30*gr,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(960,445-26*gr,22+28*gr,0,7);ctx.fill();
+    ctx.fillStyle='#3a2417';ctx.fillRect(245,440,10,40+30*gr);ctx.fillRect(956,445,9,36+26*gr);
+
+    ctx.setTransform(1,0,0,1,0,0);
+  }
+  // ====== MODO PRODUCCION (referencia, no activo) ======
+  // var TOTAL=48, frames=[], loaded=0;
+  // for(var i=0;i<TOTAL;i++){var im=new Image();im.src='assets/casona/frame_'+String(i+1).padStart(4,'0')+'.webp';
+  //   im.onload=function(){loaded++;};frames.push(im);}
+  // function drawFrameReal(t){var idx=Math.min(TOTAL-1,Math.round(t*(TOTAL-1)));var f=frames[idx];
+  //   if(!f||!f.complete)return; /* cover */ ctx.drawImage(f,0,0,cv.width,cv.height);}
+  // -> reemplazar drawFrame(t) por drawFrameReal(t) cuando esten los assets.
+
+  var ERAS=[{y:"1923",c:"Se levanta la casona · Bello y Reborati"},{y:"2022",c:"Florencia vuelve al origen"},{y:"2026",c:"Café del Jardín · la casa de Flor y Luis"}];
+  function setHUD(p){var idx=Math.min(ERAS.length-1,Math.floor(p*ERAS.length));
+    if(yearEl.textContent!==ERAS[idx].y){yearEl.textContent=ERAS[idx].y;capEl.textContent=ERAS[idx].c;}
+    barEl.style.width=(p*100).toFixed(1)+"%";}
+
+  resize();drawFrame(0);
+  window.addEventListener('resize',function(){resize();drawFrame(window.__p||0);});
+
+  if(!window.gsap||!window.ScrollTrigger){drawFrame(1);setHUD(1);return;}
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis && !reduce){var lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);}
+  if(reduce){drawFrame(1);setHUD(1);return;}
+
+  var proxy={f:0};
+  gsap.to(proxy,{f:1,ease:"none",scrollTrigger:{trigger:"#stage",start:"top top",end:"+=300%",scrub:.5,pin:true,
+    onUpdate:function(self){window.__p=self.progress;drawFrame(self.progress);setHUD(self.progress);}}});
+})();
+</script>
+</body>
+</html>

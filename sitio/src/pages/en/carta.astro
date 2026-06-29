@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import CartaBody from '../../components/pages/CartaBody.astro';
+import { dict } from '../../i18n/content';
+const t = dict(Astro.currentLocale ?? 'en');
+---
+<Base title={t.meta.carta.title} description={t.meta.carta.desc}>
+  <CartaBody />
+</Base>
