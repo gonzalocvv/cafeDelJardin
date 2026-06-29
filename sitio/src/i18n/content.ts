@@ -23,8 +23,8 @@ const es = {
   },
   hero: {
     eyebrow: 'Cafetería de especialidad · Pocitos · desde 1923',
-    titulo: 'No venís a tomar café,',
-    tituloEm: 'venís a volver.',
+    titulo: 'Un café donde te sentís',
+    tituloEm: 'en casa.',
     lede: 'En una ciudad llena de cafeterías donde sos uno más, acá te recibimos por tu nombre. Un refugio en una casona de 1923 — la casa de Flor y Luis.',
     badges: [
       { fuerte: '★', texto: 'Destacados en Diario El País' },
@@ -156,8 +156,8 @@ const en: typeof es = {
   },
   hero: {
     eyebrow: 'Specialty coffee · Pocitos · since 1923',
-    titulo: "You don't come for the coffee,",
-    tituloEm: 'you come to return.',
+    titulo: 'A café where you feel',
+    tituloEm: 'at home.',
     lede: 'In a city full of cafés where you are just another face, here we greet you by name. A refuge in a 1923 house — the home of Flor and Luis.',
     badges: [
       { fuerte: '★', texto: 'Featured in Diario El País' },
